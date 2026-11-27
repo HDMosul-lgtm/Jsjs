@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الأذكار | محرر وطباعة A4</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#fffaf7;--ink:#332b2d;--accent:#a95f79;--accent2:#d9a7b7;--soft:#f8e8ee;
+ --line:#d9a7b7;--head:#a95f79;--font:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+ --body-size:13pt;--border-width:1.1mm;--radius:7mm;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e8;color:#292528;font-family:Arial,sans-serif}
+.toolbar{position:sticky;top:0;z-index:20;background:#292b35;color:#fff;padding:10px 12px;box-shadow:0 3px 15px #0002}
+.toolbar .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:5px auto;max-width:1400px}
+button,select,input{font:inherit}
+button{border:0;border-radius:9px;padding:9px 13px;cursor:pointer;background:#f0e8eb;color:#30252a;font-weight:700;transition:.15s}
+button:hover{filter:brightness(1.05)}
+button.primary{background:#e6c48c;color:#2b241b}
+button.danger{background:#9d4652;color:white}
+button.dark{background:#444958;color:white}
+button.gold{background:linear-gradient(145deg,#e6c48c,#c9a648);color:#2b241b}
+.toolbar label{display:flex;align-items:center;gap:6px;font-size:13px;background:#ffffff12;padding:6px 8px;border-radius:8px}
+.toolbar select,.toolbar input[type=color]{border:0;border-radius:6px;padding:5px;max-width:160px}
+.toolbar input[type=range]{width:90px}
+.toolbar .tip{text-align:center;font-size:12px;color:#e7dfe2;margin-top:5px}
+
+.sheet{width:297mm;height:210mm;margin:18px auto;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) 22mm minmax(0,1fr);padding:7mm;gap:0;box-shadow:0 5px 25px #0002;overflow:hidden;page-break-after:always;break-after:page;position:relative}
+.sheet:last-of-type{page-break-after:auto;break-after:auto}
+
+.panel{border:var(--border-width) solid var(--line);border-radius:var(--radius);padding:6mm;background:linear-gradient(145deg,var(--paper),var(--soft));position:relative;overflow:hidden;min-width:0}
+.panel:before{content:"";position:absolute;inset:2mm;border:.3mm solid color-mix(in srgb,var(--line),transparent 25%);border-radius:calc(var(--radius) - 2mm);pointer-events:none}
+.panel:after{content:"✿";position:absolute;bottom:2mm;left:4mm;color:var(--accent2);font-size:22pt;opacity:.42;pointer-events:none}
+.panel h1{margin:0 0 4mm;text-align:center;color:white;background:var(--head);border:1mm double #f2d8df;border-radius:12mm;padding:2.5mm 2mm;font-size:22pt;line-height:1.35}
+
+/* ============ الإطارات ============ */
+/* إزالة الإطار */
+body.frame-none .panel{border:0}
+body.frame-none .panel:before{display:none}
+
+/* مفرد */
+body.frame-solid .panel{border-style:solid}
+
+/* مزدوج */
+body.frame-double .panel{border-style:double;border-width:2.2mm}
+body.frame-double .panel:before{border-style:double;border-width:.8mm}
+
+/* متقطع */
+body.frame-dashed .panel{border-style:dashed;border-width:1.4mm}
+body.frame-dashed .panel:before{border-style:dashed;border-width:.6mm}
+
+/* نقاط */
+body.frame-dotted .panel{border-style:dotted;border-width:1.6mm}
+body.frame-dotted .panel:before{border-style:dotted;border-width:.6mm}
+
+/* محزز */
+body.frame-groove .panel{border-style:groove;border-width:2.4mm}
+body.frame-groove .panel:before{border-style:groove;border-width:.7mm}
+
+/* بارز */
+body.frame-ridge .panel{border-style:ridge;border-width:2.4mm}
+body.frame-ridge .panel:before{border-style:ridge;border-width:.7mm}
+
+/* غائر */
+body.frame-inset .panel{border-style:inset;border-width:1.8mm}
+body.frame-inset .panel:before{border-style:outset;border-width:.6mm}
+
+/* ناتئ */
+body.frame-outset .panel{border-style:outset;border-width:1.8mm}
+body.frame-outset .panel:before{border-style:inset;border-width:.6mm}
+
+/* زهري */
+body.frame-floral .panel{border:1.2mm solid var(--line)}
+body.frame-floral .panel:after{content:"✿ ❀ ✿";position:absolute;bottom:1.5mm;left:0;right:0;text-align:center;color:var(--accent2);font-size:16pt;opacity:.85;letter-spacing:6mm;pointer-events:none}
+body.frame-floral .panel:before{content:"❀ ✿ ❀";position:absolute;top:1.5mm;left:0;right:0;text-align:center;color:var(--accent2);font-size:16pt;opacity:.85;border:0;inset:auto;letter-spacing:6mm}
+
+/* مزخرف كلاسيكي */
+body.frame-ornate .panel{box-shadow:inset 0 0 0 1.5mm var(--paper),inset 0 0 0 1.9mm var(--line),inset 0 0 0 3.2mm var(--paper),inset 0 0 0 3.4mm var(--line);border:0;background:linear-gradient(145deg,var(--paper),var(--soft))}
+body.frame-ornate .panel:before{inset:4mm;border:.6mm double var(--line);border-radius:calc(var(--radius) - 3mm)}
+body.frame-ornate .panel:after{content:"۞";position:absolute;top:-3mm;left:50%;transform:translateX(-50%);font-size:28pt;color:var(--accent2);background:var(--paper);padding:0 3mm;opacity:1;z-index:2}
+
+/* زوايا مزخرفة */
+body.frame-corner .panel{border:1mm solid var(--line)}
+body.frame-corner .panel:before{inset:3mm;border:0;
+ background:
+  linear-gradient(var(--accent2),var(--accent2)) left top/10mm 1.2mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) left top/1.2mm 10mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) right top/10mm 1.2mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) right top/1.2mm 10mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) left bottom/10mm 1.2mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) left bottom/1.2mm 10mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) right bottom/10mm 1.2mm no-repeat,
+  linear-gradient(var(--accent2),var(--accent2)) right bottom/1.2mm 10mm no-repeat;
+ pointer-events:none}
+
+/* أرابيسك */
+body.frame-arabesque .panel{border:0;box-shadow:inset 0 0 0 1.2mm var(--line),inset 0 0 0 2.4mm var(--paper),inset 0 0 0 3.2mm var(--accent2)}
+body.frame-arabesque .panel:before{inset:5mm;border:.4mm solid var(--accent2);border-radius:50% 12mm 50% 12mm/12mm 50% 12mm 50%}
+
+/* مغربي */
+body.frame-moroccan .panel{border:1.2mm solid var(--line);border-radius:var(--radius)}
+body.frame-moroccan .panel:before{inset:2.5mm;border:0;border-radius:calc(var(--radius) - 1mm);
+ background:
+  radial-gradient(circle at 0 0,var(--accent2) 2.5mm,transparent 2.7mm),
+  radial-gradient(circle at 100% 0,var(--accent2) 2.5mm,transparent 2.7mm),
+  radial-gradient(circle at 0 100%,var(--accent2) 2.5mm,transparent 2.7mm),
+  radial-gradient(circle at 100% 100%,var(--accent2) 2.5mm,transparent 2.7mm);
+ pointer-events:none}
+
+/* ذهبي فاخر */
+body.frame-gold .panel{border:1.8mm solid #c9a648;border-radius:var(--radius);
+ background:linear-gradient(145deg,#fffdf3,#fbf3dc)}
+body.frame-gold .panel:before{inset:2.5mm;border:.5mm double #b8942f;border-radius:calc(var(--radius) - 1mm)}
+body.frame-gold .panel:after{content:"✦";color:#c9a648;font-size:22pt;opacity:.85}
+
+/* محراب (قوس) */
+body.frame-mihrab .panel{border:1.4mm solid var(--line);border-radius:50% 50% 8mm 8mm/30% 30% 4mm 4mm}
+body.frame-mihrab .panel:before{inset:2.5mm;border:.4mm solid var(--line);border-radius:50% 50% 6mm 6mm/28% 28% 3mm 3mm}
+
+/* إسلامي هندسي */
+body.frame-geometric .panel{border:1mm solid var(--line)}
+body.frame-geometric .panel:before{inset:2mm;border:.5mm solid var(--line);
+ background-image:
+  linear-gradient(45deg,var(--accent2) 25%,transparent 25%),
+  linear-gradient(-45deg,var(--accent2) 25%,transparent 25%),
+  linear-gradient(45deg,transparent 75%,var(--accent2) 75%),
+  linear-gradient(-45deg,transparent 75%,var(--accent2) 75%);
+ background-size:6mm 6mm;
+ background-position:0 0,0 3mm,3mm -3mm,-3mm 0;
+ opacity:.15;pointer-events:none}
+
+/* ============ المحتوى ============ */
+.content{position:relative;z-index:1;height:calc(100% - 17mm);display:flex;flex-direction:column;gap:3mm;min-height:0}
+.edit{outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.edit:focus{box-shadow:0 0 0 1px var(--accent);border-radius:2mm}
+.fold{position:relative}
+.fold:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:.35mm dashed #b8aeb1}
+.fold:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4mm;height:4mm;border-radius:50%;background:#e9e7e8}
+.sub{font-size:15pt;text-align:center;color:var(--accent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;align-content:start;flex:1;min-height:0;overflow-y:auto;padding-bottom:1mm}
+.card{border:.55mm solid var(--line);border-radius:5mm;background:color-mix(in srgb,var(--paper),white 20%);padding:2.5mm;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:20mm;position:relative;break-inside:avoid}
+.card h2{margin:0 0 1.5mm;color:white;background:var(--head);border-radius:8mm;font-size:12pt;padding:1mm 2mm;line-height:1.35}
+.card p{margin:0;font-size:var(--body-size);line-height:1.45}
+.card.wide{grid-column:1/-1}
+.card .remove{position:absolute;top:1mm;left:1mm;background:#8e3948;color:white;padding:2px 6px;font-size:10px;display:none;border:0;border-radius:6px;cursor:pointer}
+body.editing .card:hover .remove,body.editing .dua:hover .remove{display:block}
+.footer{font-size:10pt;text-align:center;color:var(--accent);margin-top:auto}
+
+.cover .cover-quote{margin:auto 1mm;text-align:center;padding:8mm 5mm;border:1mm double var(--line);border-radius:9mm;background:var(--paper);color:var(--ink);font-size:21pt;line-height:1.9}
+.cover .dedication{text-align:center;color:var(--accent);font-size:16pt;line-height:1.8;margin-top:5mm}
+.cover .dua{margin:0;text-align:center;padding:5mm 4mm;border:.7mm solid var(--line);border-radius:7mm;background:var(--paper);position:relative}
+.cover .dua .remove{position:absolute;top:1mm;left:1mm;background:#8e3948;color:white;padding:2px 6px;font-size:10px;display:none;border:0;border-radius:6px;cursor:pointer}
+.cover .dua h2{color:var(--accent);font-size:18pt;margin:0 0 3mm}
+.cover .dua p{font-size:15pt;line-height:1.8;margin:0}
+.cover .small-title{font-size:19pt;color:var(--accent);text-align:center;margin:0 0 4mm}
+.cover .content{height:calc(100% - 12mm)}
+
+.note{max-width:1000px;margin:0 auto 18px;padding:10px 16px;text-align:center;color:#444;font-size:13px}
+[contenteditable=true]:empty:before{content:"اكتب هنا...";color:#aaa}
+.addBtn{margin-top:2mm;background:#e6c48c;color:#2b241b;border-radius:20mm;padding:5px 14px;font-size:12px;align-self:center;border:0;cursor:pointer;font-weight:700}
+
+/* شريط تحت كل صفحة */
+.sheet-actions{max-width:297mm;margin:-8px auto 22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sheet-actions button{padding:8px 16px;font-size:13px;border-radius:10px;box-shadow:0 2px 8px #0002}
+
+/* لوحة النصوص الجاهزة */
+.quickPanel{position:fixed;inset:0;background:#0008;z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.quickPanel.open{display:flex}
+.quickBox{background:#fff;color:#332b2d;border-radius:14px;max-width:900px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 10px 40px #0005}
+.quickBox h3{margin:0 0 6px;color:#a95f79;text-align:center;font-size:22pt;font-family:"Amiri",serif}
+.quickBox .subhint{text-align:center;color:#8b6472;font-size:12px;margin-bottom:14px}
+.quickBox .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.quickBox .tabs button{background:#f3e3ea;color:#a95f79;padding:7px 14px;font-size:13px;border-radius:20mm}
+.quickBox .tabs button.active{background:#a95f79;color:#fff}
+.quickBox .list{display:grid;grid-template-columns:1fr;gap:8px}
+.quickBox .item{border:1px solid #e2cdd5;border-radius:10px;padding:10px 14px;cursor:pointer;background:#fffafc;transition:.15s}
+.quickBox .item:hover{background:#fbeef4;border-color:#a95f79;transform:translateX(-2px)}
+.quickBox .item strong{display:block;color:#a95f79;margin-bottom:4px;font-size:13pt;font-family:"Amiri",serif}
+.quickBox .item span{font-size:11pt;line-height:1.55;color:#4a4145;font-family:"Amiri",serif}
+.quickBox .closeRow{display:flex;justify-content:center;margin-top:16px;gap:10px}
+.quickBox .closeRow button{background:#444958;color:#fff;padding:10px 24px}
+.quickBox .closeRow button.gold{background:linear-gradient(145deg,#e6c48c,#c9a648);color:#2b241b}
+
+/* للالتقاط كصورة */
+body.capturing .sheet-actions{display:none!important}
+.capture-clone{position:fixed!important;left:-99999px!important;top:0!important;transform:none!important;margin:0!important;box-shadow:none!important;page-break-after:auto!important}
+
+@page{size:A4 landscape;margin:0}
+@media print{
+ body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .toolbar,.note,.remove,.fold:after,.addBtn,.quickPanel,.sheet-actions,.screen-only{display:none!important}
+ .sheet{margin:0;box-shadow:none;width:297mm;height:210mm}
+ .sheet.print-hide{display:none!important}
+ .edit:focus{box-shadow:none}
+ .fold:before{border-color:transparent}
+ .cards{overflow:hidden!important}
+}
+@media screen and (max-width:1000px){
+ .sheet{transform-origin:top right;transform:scale(.58);margin:8px 0 -80mm auto}
+ .sheet-actions{margin:-6px 0 0 auto;transform:scale(.58);transform-origin:top right}
+}
+@media screen and (max-width:650px){
+ .sheet{transform:scale(.42);margin-bottom:-120mm}
+ .sheet-actions{transform:scale(.42);margin:-6px 0 0 auto}
+}
+</style>
+</head>
+<body class="editing">
+
+<header class="toolbar">
+ <div class="row">
+  <button class="primary" onclick="printAll()">🖨️ طباعة الكل / PDF</button>
+  <button class="gold" onclick="openQuick()">✨ نصوص جاهزة (أذكار وآيات)</button>
+  <button onclick="copyFullCode()">📋 نسخ الكود كاملاً</button>
+  <button class="dark" onclick="saveNow()">💾 حفظ</button>
+  <button class="dark" onclick="document.getElementById('loadFile').click()">📂 فتح نسخة</button>
+  <input id="loadFile" type="file" accept="application/json" hidden onchange="loadFile(event)">
+  <button class="dark" onclick="downloadBackup()">⬇️ نسخة احتياطية</button>
+  <button class="danger" onclick="resetAll()">🔄 إعادة القالب</button>
+ </div>
+ <div class="row">
+  <label>🎨 لون التصميم
+   <select id="theme" onchange="setTheme(this.value)">
+    <option value="pink">وردي هادئ</option>
+    <option value="sage">أخضر مريمي</option>
+    <option value="blue">أزرق سماوي</option>
+    <option value="lavender">بنفسجي ناعم</option>
+    <option value="cream">بيج وذهبي</option>
+    <option value="custom">لون مخصص</option>
+   </select>
+  </label>
+  <label>لون <input type="color" id="customColor" value="#a95f79" onchange="customTheme(this.value)"></label>
+  <label>🖼️ الإطار
+   <select id="frameSel" onchange="setFrame(this.value)">
+    <option value="solid" selected>مفرد</option>
+    <option value="double">مزدوج</option>
+    <option value="dashed">متقطع</option>
+    <option value="dotted">نقاط</option>
+    <option value="groove">محزز</option>
+    <option value="ridge">بارز</option>
+    <option value="inset">غائر</option>
+    <option value="outset">ناتئ</option>
+    <option value="floral">زهري 🌸</option>
+    <option value="ornate">مزخرف كلاسيكي ۞</option>
+    <option value="corner">زوايا مزخرفة</option>
+    <option value="arabesque">أرابيسك</option>
+    <option value="moroccan">مغربي</option>
+    <option value="gold">ذهبي فاخر ✦</option>
+    <option value="mihrab">محراب</option>
+    <option value="geometric">إسلامي هندسي</option>
+    <option value="none">بدون إطار</option>
+   </select>
+  </label>
+  <label>✍️ الخط
+   <select id="fontChoice" onchange="setFont(this.value)">
+    <option value='"Amiri","Noto Naskh Arabic",serif'>نسخي أنيق</option>
+    <option value='"Noto Naskh Arabic",serif'>نسخ واضح</option>
+    <option value='"Traditional Arabic",serif'>تقليدي</option>
+    <option value='Tahoma,sans-serif'>حديث</option>
+   </select>
+  </label>
+  <label>حجم النص <input id="fontSize" type="range" min="10" max="19" value="13" oninput="setSize(this.value)"><span id="sizeVal">13</span>pt</label>
+  <label>دليل الطي <input type="checkbox" id="foldToggle" checked onchange="toggleFold(this.checked)"></label>
+ </div>
+ <div class="tip">اضغط أي نص لتعديله · «نصوص جاهزة» لإدراج ذكر أو آية في الجهة التي اخترتها · اختر إطاراً من القائمة ليتغيّر فوراً</div>
+</header>
+
+<!-- ============ الصفحة 1: الغلاف ============ -->
+<main class="sheet cover" id="sheet0">
+ <section class="panel" id="panel-cover-left">
+  <h1 class="edit" contenteditable="true">ذِكْرُ اللهِ حَيَاةُ القُلُوب</h1>
+  <div class="content">
+   <div class="small-title edit" contenteditable="true">قال النبي ﷺ</div>
+   <div class="cover-quote edit" contenteditable="true">«مَثَلُ الذي يَذْكُرُ رَبَّهُ والذي لا يَذْكُرُ رَبَّهُ، مَثَلُ الحَيِّ والمَيِّتِ.»</div>
+   <div class="dedication edit" contenteditable="true">غفر الله لها ولوالديها ولأحبتها وجمعها بمن تحب</div>
+   <div class="footer edit" contenteditable="true">أذكار وأدعية يومية</div>
+  </div>
+ </section>
+ <div class="fold"></div>
+ <section class="panel" id="panel-cover-right">
+  <h1 class="edit" contenteditable="true">أدعية الدخول والخروج من المنزل</h1>
+  <div class="content">
+   <div class="dua">
+    <button class="remove" onclick="this.parentElement.remove();saveQuiet()">حذف</button>
+    <h2 class="edit" contenteditable="true">دعاء دخول المنزل</h2>
+    <p class="edit" contenteditable="true">اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.</p>
+   </div>
+   <div class="dua">
+    <button class="remove" onclick="this.parentElement.remove();saveQuiet()">حذف</button>
+    <h2 class="edit" contenteditable="true">دعاء الخروج من المنزل</h2>
+    <p class="edit" contenteditable="true">بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.</p>
+   </div>
+   <div class="footer edit" contenteditable="true">اللهم احفظ بيوتنا وأهلينا بحفظك</div>
+  </div>
+ </section>
+</main>
+<div class="sheet-actions screen-only">
+ <button class="gold" onclick="saveAsImage('sheet0','الغلاف')">🖼️ حفظ الغلاف كصورة</button>
+ <button class="dark" onclick="printOne(0)">🖨️ طباعة الغلاف فقط</button>
+</div>
+
+<!-- ============ الصفحة 2: الداخل ============ -->
+<main class="sheet" id="sheet1">
+ <section class="panel" id="panel-inside-left">
+  <h1 class="edit" contenteditable="true">أذكار الصباح والمساء</h1>
+  <div class="content">
+   <div class="sub edit" contenteditable="true">ابدأ يومك بذكر الله وطمأنينة القلب</div>
+   <div class="cards" id="morningCards">
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">آية الكرسي</h2>
+     <p class="edit" contenteditable="true">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... (اضغط ✨ لإدراج النص الكامل)</p>
+    </article>
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">المعوذات</h2>
+     <p class="edit" contenteditable="true">سورة الإخلاص وسورة الفلق وسورة الناس — ثلاث مرات</p>
+    </article>
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">الصلاة على النبي ﷺ</h2>
+     <p class="edit" contenteditable="true">عشر مرات</p>
+    </article>
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">الاستغفار</h2>
+     <p class="edit" contenteditable="true">سبحان الله وبحمده، أستغفر الله وأتوب إليه</p>
+    </article>
+    <article class="card wide">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">أصبحنا وأصبح الملك لله</h2>
+     <p class="edit" contenteditable="true">أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير...</p>
+    </article>
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">سيد الاستغفار</h2>
+     <p class="edit" contenteditable="true">اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك...</p>
+    </article>
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">ذكر التوحيد</h2>
+     <p class="edit" contenteditable="true">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد...</p>
+    </article>
+   </div>
+   <div class="footer edit" contenteditable="true">اللهم اجعل ألسنتنا عامرة بذكرك وقلوبنا مطمئنة بطاعتك</div>
+   <button class="addBtn" onclick="addCard('morningCards')">＋ إضافة ذكر إلى هذه الجهة</button>
+  </div>
+ </section>
+ <div class="fold"></div>
+ <section class="panel" id="panel-inside-right">
+  <h1 class="edit" contenteditable="true">أذكار النوم</h1>
+  <div class="content">
+   <div class="sub edit" contenteditable="true">اختم يومك بذكر الله والتوكل عليه</div>
+   <div class="cards" id="sleepCards">
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">سورة الملك</h2>
+     <p class="edit" contenteditable="true">قراءة سورة الملك قبل النوم</p>
+    </article>
+    <article class="card">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">آية الكرسي</h2>
+     <p class="edit" contenteditable="true">قراءة آية الكرسي قبل النوم</p>
+    </article>
+    <article class="card wide">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">المعوذات</h2>
+     <p class="edit" contenteditable="true">قراءة الإخلاص والفلق والناس، ثم النفث في الكفين ومسح ما استطاع من الجسد</p>
+    </article>
+    <article class="card wide">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">دعاء النوم</h2>
+     <p class="edit" contenteditable="true">بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.</p>
+    </article>
+    <article class="card wide">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">دعاء تفويض الأمر</h2>
+     <p class="edit" contenteditable="true">اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ.</p>
+    </article>
+    <article class="card wide">
+     <button class="remove" onclick="removeCard(this)">حذف</button>
+     <h2 class="edit" contenteditable="true">تسبيح قبل النوم</h2>
+     <p class="edit" contenteditable="true">سبحان الله (33 مرة)، الحمد لله (33 مرة)، الله أكبر (34 مرة).</p>
+    </article>
+   </div>
+   <div class="footer edit" contenteditable="true">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
+   <button class="addBtn" onclick="addCard('sleepCards')">＋ إضافة ذكر إلى هذه الجهة</button>
+  </div>
+ </section>
+</main>
+<div class="sheet-actions screen-only">
+ <button class="gold" onclick="saveAsImage('sheet1','الداخل')">🖼️ حفظ الداخل كصورة</button>
+ <button class="dark" onclick="printOne(1)">🖨️ طباعة الداخل فقط</button>
+ <button onclick="saveAsImage('sheet0','الغلاف')" style="background:#c87991;color:#fff">🖼️ + حفظ الغلاف</button>
+</div>
+
+<p class="note">💡 تنبيه للطباعة: اختر A4 والاتجاه أفقي، وأوقف خيار «ملاءمة الصفحة»، وفَعّل طباعة الخلفيات. زر «حفظ كصورة» يحفظ الصفحة كملف PNG بدقة عالية 3x دون الحاجة للطباعة. راجع نصوص الأذكار من مصدر موثوق.</p>
+
+<!-- ============ لوحة النصوص الجاهزة ============ -->
+<div class="quickPanel" id="quickPanel" onclick="if(event.target===this)closeQuick()">
+ <div class="quickBox">
+  <h3>✨ إدراج نص جاهز</h3>
+  <p class="subhint">اختر التصنيف، ثم اضغط على أي ذكر لإضافته إلى الجهة التي حددتها</p>
+  <div class="tabs">
+   <button data-cat="morning" class="active" onclick="switchCat(this,'morning')">🌅 الصباح</button>
+   <button data-cat="evening" onclick="switchCat(this,'evening')">🌆 المساء</button>
+   <button data-cat="sleep" onclick="switchCat(this,'sleep')">🌙 النوم</button>
+   <button data-cat="home" onclick="switchCat(this,'home')">🏠 المنزل</button>
+   <button data-cat="quran" onclick="switchCat(this,'quran')">📖 آيات</button>
+   <button data-cat="dua" onclick="switchCat(this,'dua')">🤲 أدعية</button>
+   <button data-cat="death" onclick="switchCat(this,'death')">🕊️ متوفون</button>
+   <button data-cat="prophet" onclick="switchCat(this,'prophet')">💚 الصلاة على النبي</button>
+  </div>
+  <div class="list" id="quickList"></div>
+  <div class="closeRow">
+   <button class="gold" onclick="setTargetHere()">📍 تحديد هذه الجهة كهدف</button>
+   <button onclick="closeQuick()">إغلاق</button>
+  </div>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ========== إعدادات عامة ========== */
+const STORAGE_KEY='adhkarBookletV4';
+let lastActivePanel='panel-inside-left';
+const themes={
+ pink:['#fffaf7','#332b2d','#a95f79','#d9a7b7','#f8e8ee'],
+ sage:['#fbfcf7','#29352e','#55745d','#b7c9ae','#eaf0e5'],
+ blue:['#f7fbff','#263447','#527da7','#a9c5df','#e8f1fa'],
+ lavender:['#fcf9ff','#352c40','#80639b','#c9b7dc','#f0eafa'],
+ cream:['#fffdf6','#3d3428','#967447','#d6bd8d','#f5edda']
+};
+
+/* ========== قاعدة النصوص الجاهزة ========== */
+const QUICK={
+ morning:[
+  {t:'آية الكرسي',x:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.'},
+  {t:'المعوذات',x:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ. قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ... قُلْ أَعُوذُ بِرَبِّ النَّاسِ... — تُقرأ ثلاث مرات صباحاً ومساءً.'},
+  {t:'سيد الاستغفار',x:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.'},
+  {t:'أصبحنا وأصبح الملك لله',x:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.'},
+  {t:'اللهم بك أصبحنا',x:'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.'},
+  {t:'حسبي الله',x:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ — سبع مرات.'},
+  {t:'بسم الله الذي لا يضر',x:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ — ثلاث مرات.'},
+  {t:'رضيت بالله ربا',x:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا — ثلاث مرات.'},
+  {t:'اللهم عافني',x:'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ — ثلاث مرات.'},
+  {t:'سبحان الله وبحمده',x:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ — مئة مرة.'}
+ ],
+ evening:[
+  {t:'آية الكرسي',x:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.'},
+  {t:'أمسينا وأمسى الملك لله',x:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.'},
+  {t:'اللهم بك أمسينا',x:'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.'},
+  {t:'سيد الاستغفار',x:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.'},
+  {t:'المعوذات',x:'قل هو الله أحد، وقل أعوذ برب الفلق، وقل أعوذ برب الناس — ثلاث مرات.'},
+  {t:'بسم الله الذي لا يضر',x:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ — ثلاث مرات.'}
+ ],
+ sleep:[
+  {t:'دعاء النوم',x:'بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.'},
+  {t:'دعاء تفويض الأمر',x:'اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.'},
+  {t:'تسبيح فاطمة',x:'سبحان الله (33 مرة)، الحمد لله (33 مرة)، الله أكبر (34 مرة) — خير له من خادم.'},
+  {t:'دعاء الاستيقاظ',x:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.'},
+  {t:'دعاء القلق والفزع',x:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ.'},
+  {t:'دعاء الكرب',x:'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ.'}
+ ],
+ home:[
+  {t:'دعاء دخول المنزل',x:'اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.'},
+  {t:'دعاء الخروج من المنزل',x:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.'},
+  {t:'دعاء قبل الطعام',x:'بِسْمِ اللَّهِ. فإن نسيت في أوله فقل: بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ.'},
+  {t:'دعاء بعد الطعام',x:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.'},
+  {t:'دعاء البركة في المنزل',x:'بَارَكَ اللَّهُ لَكُمْ فِي بَيْتِكُمْ، وَأَكْثَرَ فِيكُمْ خَيْرَهُ، وَجَعَلَهُ بَيْتَ خَيْرٍ وَبَرَكَةٍ وَذِكْرٍ.'},
+  {t:'دعاء عند دخول الخلاء',x:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ.'},
+  {t:'دعاء الخروج من الخلاء',x:'غُفْرَانَكَ.'}
+ ],
+ quran:[
+  {t:'آية الكرسي',x:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.'},
+  {t:'آية الدنيا والآخرة',x:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.'},
+  {t:'آية الشفاء',x:'وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ.'},
+  {t:'آية الفرج',x:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا.'},
+  {t:'آية الرزق',x:'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ.'},
+  {t:'آية الطمأنينة',x:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ.'},
+  {t:'آية التوكل',x:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ.'},
+  {t:'آية النور',x:'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ۚ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ.'},
+  {t:'آية الصبر',x:'إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ.'},
+  {t:'آية التوبة',x:'وَتُوبُوا إِلَى اللَّهِ جَمِيعًا أَيُّهَ الْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ.'}
+ ],
+ dua:[
+  {t:'دعاء الهداية',x:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ، صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ.'},
+  {t:'دعاء الثبات',x:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ.'},
+  {t:'دعاء شرح الصدر',x:'رَبِّ اشْرَحْ لِي صَدْرِي، وَيَسِّرْ لِي أَمْرِي، وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي، يَفْقَهُوا قَوْلِي.'},
+  {t:'دعاء الرزق',x:'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.'},
+  {t:'دعاء الهم والحزن',x:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.'},
+  {t:'دعاء العفو',x:'اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.'},
+  {t:'دعاء القنوت',x:'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ.'},
+  {t:'دعاء الاستخارة',x:'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ.'},
+  {t:'دعاء العافية',x:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.'},
+  {t:'دعاء البركة',x:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ.'},
+  {t:'دعاء الهمّ بالفرج',x:'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْكَرِيمِ.'},
+  {t:'دعاء التوفيق',x:'اللَّهُمَّ أَعِنِّي وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي وَلَا تَنْصُرْ عَلَيَّ.'}
+ ],
+ death:[
+  {t:'دعاء للميت',x:'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ.'},
+  {t:'دعاء الرحمة',x:'اللَّهُمَّ أَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ.'},
+  {t:'دعاء الشفاعة والثبات',x:'اللَّهُمَّ ثَبِّتْهُ عِنْدَ السُّؤَالِ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ، وَلَا تَجْعَلْهُ حُفْرَةً مِنْ حُفَرِ النِّيرَانِ.'},
+  {t:'دعاء لجميع موتى المسلمين',x:'اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا.'},
+  {t:'دعاء من القرآن للوالدين',x:'رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.'},
+  {t:'دعاء البركة للوالدين',x:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا، وَاجْزِهِمَا عَنِّي خَيْرَ الْجَزَاءِ.'}
+ ],
+ prophet:[
+  {t:'الصلاة الإبراهيمية',x:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ.'},
+  {t:'صلاة على النبي',x:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ — عشر مرات.'},
+  {t:'فضل الصلاة',x:'مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا.'}
+ ]
+};
+
+/* ========== الإطارات ========== */
+function setFrame(name){
+ document.body.className=document.body.className.split(' ').filter(c=>!c.startsWith('frame-')).join(' ').trim();
+ if(name!=='none')document.body.classList.add('frame-'+name);
+ document.getElementById('frameSel').value=name;
+ saveQuiet();
+}
+
+/* ========== الثيمات ========== */
+function setTheme(name){
+ if(name==='custom')return;
+ const t=themes[name]||themes.pink;
+ const r=document.documentElement.style;
+ r.setProperty('--paper',t[0]);r.setProperty('--ink',t[1]);r.setProperty('--accent',t[2]);
+ r.setProperty('--head',t[2]);r.setProperty('--line',t[3]);r.setProperty('--accent2',t[3]);
+ r.setProperty('--soft',t[4]);
+ saveQuiet();
+}
+function customTheme(c){
+ const r=document.documentElement.style;
+ r.setProperty('--accent',c);r.setProperty('--head',c);r.setProperty('--line',c);r.setProperty('--accent2',c);
+ document.getElementById('theme').value='custom';
+ saveQuiet();
+}
+
+/* ========== الخط والحجم ========== */
+function setFont(v){
+ document.documentElement.style.setProperty('--font',v);
+ document.querySelectorAll('.sheet').forEach(x=>x.style.fontFamily=v);
+ saveQuiet();
+}
+function setSize(v){
+ document.documentElement.style.setProperty('--body-size',v+'pt');
+ document.getElementById('sizeVal').textContent=v;
+ saveQuiet();
+}
+function toggleFold(on){
+ document.querySelectorAll('.fold').forEach(x=>x.style.opacity=on?'1':'0');
+}
+
+/* ========== إدارة البطاقات ========== */
+function removeCard(btn){
+ if(confirm('هل تريد حذف هذا الذكر؟')){
+  btn.closest('.card, .dua').remove();
+  saveQuiet();
+ }
+}
+function addCard(id){
+ const card=document.createElement('article');
+ card.className='card';
+ card.innerHTML='<button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">عنوان الذكر</h2><p class="edit" contenteditable="true">اكتب نص الذكر هنا...</p>';
+ document.getElementById(id).appendChild(card);
+ bindEditing();
+ saveQuiet();
+ card.querySelector('h2').focus();
+}
+
+/* ========== الطباعة ========== */
+function printAll(){window.print()}
+function printOne(index){
+ const sheets=document.querySelectorAll('.sheet');
+ sheets.forEach((s,i)=>s.classList.toggle('print-hide',i!==index));
+ window.print();
+ setTimeout(()=>sheets.forEach(s=>s.classList.remove('print-hide')),1000);
+}
+
+/* ========== حفظ كصورة ========== */
+async function saveAsImage(sheetId,label){
+ if(typeof html2canvas==='undefined'){
+  alert('مكتبة تحويل الصورة تحتاج اتصالاً بالإنترنت أول مرة. يمكنك بدلاً من ذلك الطباعة واختيار «حفظ كـ PDF».');
+  return;
+ }
+ const original=document.getElementById(sheetId);
+ const clone=original.cloneNode(true);
+ clone.classList.add('capture-clone');
+ clone.querySelectorAll('.remove, .addBtn, button, .sheet-actions').forEach(b=>b.remove());
+ // نقل أنماط الجذر
+ const cs=getComputedStyle(document.documentElement);
+ ['--paper','--ink','--accent','--head','--line','--accent2','--soft','--font','--body-size'].forEach(v=>{
+  clone.style.setProperty(v,cs.getPropertyValue(v));
+ });
+ document.body.appendChild(clone);
+ try{
+  const canvas=await html2canvas(clone,{
+   scale:3,useCORS:true,backgroundColor:'#ffffff',logging:false,
+   width:clone.offsetWidth,height:clone.offsetHeight,
+   windowWidth:clone.offsetWidth,windowHeight:clone.offsetHeight
+  });
+  const link=document.createElement('a');
+  link.download=`صفحة-${label||sheetId}-${Date.now()}.png`;
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+ }catch(err){
+  alert('تعذر إنشاء الصورة: '+err.message);
+ }finally{
+  document.body.removeChild(clone);
+ }
+}
+
+/* ========== لوحة النصوص الجاهزة ========== */
+let currentCat='morning';
+function openQuick(){
+ renderQuick(currentCat);
+ document.getElementById('quickPanel').classList.add('open');
+}
+function closeQuick(){
+ document.getElementById('quickPanel').classList.remove('open');
+}
+function switchCat(btn,cat){
+ document.querySelectorAll('.quickBox .tabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ currentCat=cat;
+ renderQuick(cat);
+}
+function renderQuick(cat){
+ const list=document.getElementById('quickList');
+ list.innerHTML='';
+ (QUICK[cat]||[]).forEach((item,idx)=>{
+  const div=document.createElement('div');
+  div.className='item';
+  div.innerHTML=`<strong>${item.t}</strong><span>${item.x}</span>`;
+  div.onclick=()=>insertQuickItem(cat,idx);
+  list.appendChild(div);
+ });
+}
+function setTargetHere(){
+ // استخدام آخر لوحة تم النقر عليها
+ alert('تم تثبيت الجهة الهدف: '+(document.getElementById(lastActivePanel)?.querySelector('h1')?.textContent||'غير محددة'));
+ closeQuick();
+}
+function insertQuickItem(cat,idx){
+ const item=QUICK[cat]?.[idx];
+ if(!item)return;
+ const panel=document.getElementById(lastActivePanel)||document.getElementById('panel-inside-left');
+ if(!panel){alert('اختر جهة أولاً بالضغط داخل أي ورقة');return;}
+ const cards=panel.querySelector('.cards');
+ const content=panel.querySelector('.content');
+ const footer=content?.querySelector('.footer');
+
+ if(cards){
+  const card=document.createElement('article');
+  card.className='card';
+  card.innerHTML=`<button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">${item.t}</h2><p class="edit" contenteditable="true">${item.x}</p>`;
+  cards.appendChild(card);
+  bindEditing();
+  saveQuiet();
+  closeQuick();
+  setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),100);
+ } else if(content){
+  const dua=document.createElement('div');
+  dua.className='dua';
+  dua.style.position='relative';
+  dua.innerHTML=`<button class="remove" onclick="this.parentElement.remove();saveQuiet()">حذف</button><h2 class="edit" contenteditable="true">${item.t}</h2><p class="edit" contenteditable="true">${item.x}</p>`;
+  content.insertBefore(dua,footer||null);
+  bindEditing();
+  saveQuiet();
+  closeQuick();
+ } else {
+  alert('لم أجد مكاناً مناسباً في هذه الجهة');
+ }
+}
+
+/* ========== التتبع ========== */
+document.addEventListener('click',e=>{
+ const panel=e.target.closest('.panel');
+ if(panel&&panel.id)lastActivePanel=panel.id;
+});
+
+/* ========== حفظ/تحميل ========== */
+function getData(){
+ const cs=getComputedStyle(document.documentElement);
+ return {
+  html:[...document.querySelectorAll('.sheet')].map(s=>s.innerHTML),
+  frame:[...document.body.classList].find(c=>c.startsWith('frame-'))||'none',
+  vars:{
+   paper:cs.getPropertyValue('--paper'),ink:cs.getPropertyValue('--ink'),
+   accent:cs.getPropertyValue('--accent'),line:cs.getPropertyValue('--line'),
+   soft:cs.getPropertyValue('--soft'),size:cs.getPropertyValue('--body-size'),
+   font:cs.getPropertyValue('--font')
+  }
+ };
+}
+function saveQuiet(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(getData()))}catch(e){}
+}
+function saveNow(){saveQuiet();alert('✅ تم حفظ تعديلاتك على هذا الجهاز.')}
+function applyData(d){
+ if(!d||!d.html||d.html.length!==2)throw new Error('ملف غير صالح');
+ document.querySelectorAll('.sheet').forEach((s,i)=>s.innerHTML=d.html[i]);
+ if(d.vars){
+  for(const k of ['paper','ink','accent','line','soft','size','font']){
+   if(d.vars[k])document.documentElement.style.setProperty('--'+(k==='size'?'body-size':k),d.vars[k]);
+  }
+  document.querySelectorAll('.sheet').forEach(s=>s.style.fontFamily=d.vars.font||'inherit');
+  const sz=parseInt(d.vars.size)||13;
+  document.getElementById('fontSize').value=sz;
+  document.getElementById('sizeVal').textContent=sz;
+ }
+ if(d.frame){
+  const f=d.frame.replace('frame-','');
+  setFrame(f);
+ }
+ bindEditing();
+ saveQuiet();
+}
+function downloadBackup(){
+ const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='نسخة-دفتر-الأذكار.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+function loadFile(e){
+ const f=e.target.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{applyData(JSON.parse(reader.result));alert('✅ تم فتح النسخة المحفوظة.')}
+  catch(err){alert('❌ تعذر فتح الملف: '+err.message)}
+ };
+ reader.readAsText(f);e.target.value='';
+}
+function resetAll(){
+ if(!confirm('سيتم استرجاع القالب الأصلي وفقدان التعديلات الحالية. هل أنت متأكد؟'))return;
+ localStorage.removeItem(STORAGE_KEY);
+ location.reload();
+}
+
+/* ========== نسخ الكود ========== */
+function copyFullCode(){
+ const html='<!doctype html>\n'+document.documentElement.outerHTML;
+ const showDone=(btn)=>{
+  const old=btn?btn.textContent:'';
+  if(btn){btn.textContent='✅ تم النسخ!';setTimeout(()=>btn.textContent=old,1500)}
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(html).then(()=>showDone(event.target)).catch(()=>fallbackCopy(html,event.target));
+ }else fallbackCopy(html,event.target);
+}
+function fallbackCopy(text,btn){
+ const ta=document.createElement('textarea');
+ ta.value=text;document.body.appendChild(ta);ta.select();
+ document.execCommand('copy');ta.remove();
+ if(btn){const old=btn.textContent;btn.textContent='✅ تم النسخ!';setTimeout(()=>btn.textContent=old,1500)}
+}
+
+/* ========== ربط الأحداث ========== */
+function bindEditing(){
+ document.querySelectorAll('.edit').forEach(el=>{
+  if(!el.dataset.bound){
+   el.addEventListener('input',saveQuiet);
+   el.dataset.bound='1';
+  }
+ });
+}
+
+/* ========== التهيئة ========== */
+window.addEventListener('beforeunload',saveQuiet);
+bindEditing();
+setFrame('solid');
+try{
+ const saved=localStorage.getItem(STORAGE_KEY);
+ if(saved)applyData(JSON.parse(saved));
+}catch(e){console.warn('لم يتم تحميل نسخة محفوظة:',e)}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeQuick();
+ if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveNow()}
+ if((e.ctrlKey||e.metaKey)&&e.key==='p'){/* نسمح للطباعة الافتراضية */}
+});
+</script>
+</body></html>
