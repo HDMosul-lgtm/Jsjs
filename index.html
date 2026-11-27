@@ -311,7 +311,7 @@ body.editing .card:hover .remove,body.editing .dua:hover .remove{display:block}
  <div class="welcome-name">أبو عبدالله حمدي</div>
  <div class="welcome-line"></div>
  <div class="welcome-sub">نوّرت المكان والزمان 💛</div>
- <div class="welcome-countdown">تبدأ الرحلة خلال <span id="welcomeCount">3</span> ثوانٍ...</div>
+ <div class="welcome-countdown">تبدأ الرحلة خلال <span id="welcomeCount">6</span> ثوانٍ...</div>
  <button class="welcome-skip" onclick="closeWelcome(true)">تخطّي ←</button>
 </div>
 
@@ -505,11 +505,7 @@ const WELCOME_KEY='welcomeSeen_AbuAbdullahHamdi_v1';
 
 function initWelcome(){
  const overlay=document.getElementById('welcomeOverlay');
- const seen=localStorage.getItem(WELCOME_KEY);
- if(seen){
-  overlay.style.display='none';
-  return;
- }
+ // تظهر في كل دخول — تمت إزالة الشرط الذي يخفيها بعد المرة الأولى
  // توليد نجوم
  const stars=document.getElementById('welcomeStars');
  const symbols=['✦','✧','★','✩','۞','❋','✺'];
@@ -523,8 +519,8 @@ function initWelcome(){
   s.style.animationDuration=(Math.random()*2+2)+'s';
   stars.appendChild(s);
  }
- // عد تنازلي
- let count=3;
+ // عد تنازلي 6 ثوانٍ
+ let count=6;
  const countEl=document.getElementById('welcomeCount');
  const tick=setInterval(()=>{
   count--;
@@ -543,11 +539,10 @@ function closeWelcome(manual){
  const overlay=document.getElementById('welcomeOverlay');
  if(!overlay)return;
  overlay.classList.add('closing');
- localStorage.setItem(WELCOME_KEY,'1');
+ // لم يعد يُسجَّل في localStorage — تظهر كل مرة
  setTimeout(()=>{overlay.style.display='none'},1200);
 }
 function showWelcomeAgain(){
- localStorage.removeItem(WELCOME_KEY);
  const overlay=document.getElementById('welcomeOverlay');
  if(overlay){
   overlay.style.display='flex';
@@ -571,7 +566,7 @@ function showWelcomeAgain(){
    s.style.animationDuration=(Math.random()*2+2)+'s';
    stars.appendChild(s);
   }
-  let c=3;
+  let c=6;
   const countEl=document.getElementById('welcomeCount');
   if(countEl)countEl.textContent=c;
   const t=setInterval(()=>{c--;if(countEl)countEl.textContent=c;if(c<=0){clearInterval(t);closeWelcome(false)}},1000);
