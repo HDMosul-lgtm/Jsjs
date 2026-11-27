@@ -9,7 +9,7 @@
 :root{
  --paper:#fffaf7;--ink:#332b2d;--accent:#a95f79;--accent2:#d9a7b7;--soft:#f8e8ee;
  --line:#d9a7b7;--head:#a95f79;--font:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
- --body-size:13pt;--border-width:1.1mm;--radius:7mm;
+ --body-size:12pt;--border-width:1.1mm;--radius:7mm;
 }
 *{box-sizing:border-box}
 body{margin:0;background:#e9e7e8;color:#292528;font-family:Arial,sans-serif}
@@ -22,6 +22,7 @@ button.primary{background:#e6c48c;color:#2b241b}
 button.danger{background:#9d4652;color:white}
 button.dark{background:#444958;color:white}
 button.gold{background:linear-gradient(145deg,#e6c48c,#c9a648);color:#2b241b}
+button.fit{background:linear-gradient(145deg,#8ec97d,#6fae5e);color:#fff}
 .toolbar label{display:flex;align-items:center;gap:6px;font-size:13px;background:#ffffff12;padding:6px 8px;border-radius:8px}
 .toolbar select,.toolbar input[type=color]{border:0;border-radius:6px;padding:5px;max-width:160px}
 .toolbar input[type=range]{width:90px}
@@ -29,7 +30,6 @@ button.gold{background:linear-gradient(145deg,#e6c48c,#c9a648);color:#2b241b}
 
 .sheet{width:297mm;height:210mm;margin:18px auto;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) 22mm minmax(0,1fr);padding:7mm;gap:0;box-shadow:0 5px 25px #0002;overflow:hidden;page-break-after:always;break-after:page;position:relative}
 .sheet:last-of-type{page-break-after:auto;break-after:auto}
-
 .sheet::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;border:.15mm dashed rgba(168,94,120,.35);border-radius:1mm}
 .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:51;opacity:.55;
  background:
@@ -42,18 +42,11 @@ button.gold{background:linear-gradient(145deg,#e6c48c,#c9a648);color:#2b241b}
   linear-gradient(var(--accent),var(--accent)) 100% 100%/6mm .3mm no-repeat,
   linear-gradient(var(--accent),var(--accent)) 100% 100%/.3mm 6mm no-repeat}
 
-.panel{
- --rot:0deg;--scl:1;--flipX:1;--flipY:1;
- border:var(--border-width) solid var(--line);border-radius:var(--radius);padding:6mm;
- background:linear-gradient(145deg,var(--paper),var(--soft));position:relative;overflow:hidden;min-width:0;
- transform:rotate(var(--rot)) scale(var(--scl)) scaleX(var(--flipX)) scaleY(var(--flipY));
- transform-origin:center center;transition:transform .35s ease;
-}
+.panel{--rot:0deg;--scl:1;--flipX:1;--flipY:1;border:var(--border-width) solid var(--line);border-radius:var(--radius);padding:5mm;background:linear-gradient(145deg,var(--paper),var(--soft));position:relative;overflow:hidden;min-width:0;transform:rotate(var(--rot)) scale(var(--scl)) scaleX(var(--flipX)) scaleY(var(--flipY));transform-origin:center center;transition:transform .35s ease}
 .panel:before{content:"";position:absolute;inset:2mm;border:.3mm solid color-mix(in srgb,var(--line),transparent 25%);border-radius:calc(var(--radius) - 2mm);pointer-events:none}
-.panel:after{content:"✿";position:absolute;bottom:2mm;left:4mm;color:var(--accent2);font-size:22pt;opacity:.42;pointer-events:none}
-.panel h1{margin:0 0 4mm;text-align:center;color:white;background:var(--head);border:1mm double #f2d8df;border-radius:12mm;padding:2.5mm 2mm;font-size:22pt;line-height:1.35}
+.panel:after{content:"✿";position:absolute;bottom:1.5mm;left:3mm;color:var(--accent2);font-size:16pt;opacity:.35;pointer-events:none;z-index:0}
+.panel h1{margin:0 0 2.5mm;text-align:center;color:white;background:var(--head);border:.7mm double #f2d8df;border-radius:10mm;padding:1.8mm 2mm;font-size:19pt;line-height:1.25}
 
-/* الإطارات */
 body.frame-none .panel{border:0}
 body.frame-none .panel:before{display:none}
 body.frame-solid .panel{border-style:solid}
@@ -72,11 +65,11 @@ body.frame-inset .panel:before{border-style:outset;border-width:.6mm}
 body.frame-outset .panel{border-style:outset;border-width:1.8mm}
 body.frame-outset .panel:before{border-style:inset;border-width:.6mm}
 body.frame-floral .panel{border:1.2mm solid var(--line)}
-body.frame-floral .panel:after{content:"✿ ❀ ✿";position:absolute;bottom:1.5mm;left:0;right:0;text-align:center;color:var(--accent2);font-size:16pt;opacity:.85;letter-spacing:6mm;pointer-events:none}
-body.frame-floral .panel:before{content:"❀ ✿ ❀";position:absolute;top:1.5mm;left:0;right:0;text-align:center;color:var(--accent2);font-size:16pt;opacity:.85;border:0;inset:auto;letter-spacing:6mm}
+body.frame-floral .panel:after{content:"✿ ❀ ✿";position:absolute;bottom:1mm;left:0;right:0;text-align:center;color:var(--accent2);font-size:12pt;opacity:.7;letter-spacing:5mm;pointer-events:none}
+body.frame-floral .panel:before{content:"❀ ✿ ❀";position:absolute;top:1mm;left:0;right:0;text-align:center;color:var(--accent2);font-size:12pt;opacity:.7;border:0;inset:auto;letter-spacing:5mm}
 body.frame-ornate .panel{box-shadow:inset 0 0 0 1.5mm var(--paper),inset 0 0 0 1.9mm var(--line),inset 0 0 0 3.2mm var(--paper),inset 0 0 0 3.4mm var(--line);border:0}
 body.frame-ornate .panel:before{inset:4mm;border:.6mm double var(--line);border-radius:calc(var(--radius) - 3mm)}
-body.frame-ornate .panel:after{content:"۞";position:absolute;top:-3mm;left:50%;transform:translateX(-50%);font-size:28pt;color:var(--accent2);background:var(--paper);padding:0 3mm;opacity:1;z-index:2}
+body.frame-ornate .panel:after{content:"۞";position:absolute;top:-3mm;left:50%;transform:translateX(-50%);font-size:22pt;color:var(--accent2);background:var(--paper);padding:0 3mm;opacity:1;z-index:2}
 body.frame-corner .panel{border:1mm solid var(--line)}
 body.frame-corner .panel:before{inset:3mm;border:0;
  background:
@@ -99,7 +92,7 @@ body.frame-moroccan .panel:before{inset:2.5mm;border:0;border-radius:calc(var(--
   radial-gradient(circle at 100% 100%,var(--accent2) 2.5mm,transparent 2.7mm);pointer-events:none}
 body.frame-gold .panel{border:1.8mm solid #c9a648;border-radius:var(--radius);background:linear-gradient(145deg,#fffdf3,#fbf3dc)}
 body.frame-gold .panel:before{inset:2.5mm;border:.5mm double #b8942f;border-radius:calc(var(--radius) - 1mm)}
-body.frame-gold .panel:after{content:"✦";color:#c9a648;font-size:22pt;opacity:.85}
+body.frame-gold .panel:after{content:"✦";color:#c9a648;font-size:18pt;opacity:.85}
 body.frame-mihrab .panel{border:1.4mm solid var(--line);border-radius:50% 50% 8mm 8mm/30% 30% 4mm 4mm}
 body.frame-mihrab .panel:before{inset:2.5mm;border:.4mm solid var(--line);border-radius:50% 50% 6mm 6mm/28% 28% 3mm 3mm}
 body.frame-geometric .panel{border:1mm solid var(--line)}
@@ -107,7 +100,7 @@ body.frame-geometric .panel:before{inset:2mm;border:.5mm solid var(--line);
  background-image:linear-gradient(45deg,var(--accent2) 25%,transparent 25%),linear-gradient(-45deg,var(--accent2) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--accent2) 75%),linear-gradient(-45deg,transparent 75%,var(--accent2) 75%);
  background-size:6mm 6mm;background-position:0 0,0 3mm,3mm -3mm,-3mm 0;opacity:.15;pointer-events:none}
 
-.content{position:relative;z-index:1;height:calc(100% - 17mm);display:flex;flex-direction:column;gap:3mm;min-height:0}
+.content{position:relative;z-index:1;height:calc(100% - 12mm);display:flex;flex-direction:column;gap:1.5mm;min-height:0;font-size:var(--fit-size,var(--body-size))}
 .edit{outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
 .edit:focus{box-shadow:0 0 0 1px var(--accent);border-radius:2mm}
 
@@ -115,33 +108,32 @@ body.frame-geometric .panel:before{inset:2mm;border:.5mm solid var(--line);
 .fold:before{content:"";position:absolute;top:-7mm;bottom:-7mm;left:50%;border-left:.3mm dashed var(--line);opacity:.55;pointer-events:none}
 .fold:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5mm;height:5mm;border-radius:50%;background:var(--paper);border:.3mm solid var(--line);opacity:.8;pointer-events:none;z-index:2}
 
-.sub{font-size:15pt;text-align:center;color:var(--accent)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;align-content:start;flex:1;min-height:0;overflow-y:auto;padding-bottom:1mm}
-.card{border:.55mm solid var(--line);border-radius:5mm;background:color-mix(in srgb,var(--paper),white 20%);padding:2.5mm;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:20mm;position:relative;break-inside:avoid}
-.card h2{margin:0 0 1.5mm;color:white;background:var(--head);border-radius:8mm;font-size:12pt;padding:1mm 2mm;line-height:1.35}
-.card p{margin:0;font-size:var(--body-size);line-height:1.45}
+.sub{font-size:calc(var(--fit-size,var(--body-size)) + 1pt);text-align:center;color:var(--accent);line-height:1.3}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm;align-content:start;flex:1;min-height:0;overflow:hidden}
+.card{border:.4mm solid var(--line);border-radius:4mm;background:color-mix(in srgb,var(--paper),white 20%);padding:1.8mm 2mm;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:12mm;position:relative;break-inside:avoid;overflow:hidden}
+.card h2{margin:0 0 1mm;color:white;background:var(--head);border-radius:6mm;font-size:calc(var(--fit-size,var(--body-size)) - .5pt);padding:.6mm 2mm;line-height:1.25}
+.card p{margin:0;font-size:var(--fit-size,var(--body-size));line-height:1.35;word-spacing:-.5px}
 .card.wide{grid-column:1/-1}
-.card .remove{position:absolute;top:1mm;left:1mm;background:#8e3948;color:white;padding:2px 6px;font-size:10px;display:none;border:0;border-radius:6px;cursor:pointer}
+.card .remove{position:absolute;top:.5mm;left:.5mm;background:#8e3948;color:white;padding:1px 5px;font-size:9px;display:none;border:0;border-radius:5px;cursor:pointer;z-index:3}
 body.editing .card:hover .remove,body.editing .dua:hover .remove{display:block}
-.footer{font-size:10pt;text-align:center;color:var(--accent);margin-top:auto}
+.footer{font-size:calc(var(--fit-size,var(--body-size)) - 2pt);text-align:center;color:var(--accent);margin-top:auto;padding-top:.5mm;line-height:1.3}
 
-.cover .cover-quote{margin:auto 1mm;text-align:center;padding:8mm 5mm;border:1mm double var(--line);border-radius:9mm;background:var(--paper);color:var(--ink);font-size:21pt;line-height:1.9}
-.cover .dedication{text-align:center;color:var(--accent);font-size:16pt;line-height:1.8;margin-top:5mm}
-.cover .dua{margin:0;text-align:center;padding:5mm 4mm;border:.7mm solid var(--line);border-radius:7mm;background:var(--paper);position:relative}
-.cover .dua .remove{position:absolute;top:1mm;left:1mm;background:#8e3948;color:white;padding:2px 6px;font-size:10px;display:none;border:0;border-radius:6px;cursor:pointer}
-.cover .dua h2{color:var(--accent);font-size:18pt;margin:0 0 3mm}
-.cover .dua p{font-size:15pt;line-height:1.8;margin:0}
-.cover .small-title{font-size:19pt;color:var(--accent);text-align:center;margin:0 0 4mm}
-.cover .content{height:calc(100% - 12mm)}
+.cover .cover-quote{margin:auto 1mm;text-align:center;padding:5mm 4mm;border:.8mm double var(--line);border-radius:7mm;background:var(--paper);color:var(--ink);font-size:calc(var(--fit-size,var(--body-size)) + 5pt);line-height:1.7}
+.cover .dedication{text-align:center;color:var(--accent);font-size:calc(var(--fit-size,var(--body-size)) + 2pt);line-height:1.6;margin-top:3mm}
+.cover .dua{margin:0;text-align:center;padding:2.5mm 3mm;border:.55mm solid var(--line);border-radius:5mm;background:var(--paper);position:relative}
+.cover .dua .remove{position:absolute;top:.5mm;left:.5mm;background:#8e3948;color:white;padding:1px 5px;font-size:9px;display:none;border:0;border-radius:5px;cursor:pointer;z-index:3}
+.cover .dua h2{color:var(--accent);font-size:calc(var(--fit-size,var(--body-size)) + 1pt);margin:0 0 1.5mm;line-height:1.3}
+.cover .dua p{font-size:var(--fit-size,var(--body-size));line-height:1.45;margin:0}
+.cover .small-title{font-size:calc(var(--fit-size,var(--body-size)) + 2pt);color:var(--accent);text-align:center;margin:0 0 2mm}
+.cover .content{height:calc(100% - 10mm);gap:2mm}
 
 .note{max-width:1000px;margin:0 auto 18px;padding:10px 16px;text-align:center;color:#444;font-size:13px}
 [contenteditable=true]:empty:before{content:"اكتب هنا...";color:#aaa}
-.addBtn{margin-top:2mm;background:#e6c48c;color:#2b241b;border-radius:20mm;padding:5px 14px;font-size:12px;align-self:center;border:0;cursor:pointer;font-weight:700}
+.addBtn{margin-top:1mm;background:#e6c48c;color:#2b241b;border-radius:20mm;padding:3px 12px;font-size:11px;align-self:center;border:0;cursor:pointer;font-weight:700;flex-shrink:0}
 
-/* شريط الأزرار القابل للسحب */
-.sheet-actions{max-width:297mm;margin:-8px auto 22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;padding:6px 12px;background:#fff;border-radius:14px;box-shadow:0 3px 12px #0002;border:1px solid #e2cdd5}
-.sheet-actions button{padding:8px 14px;font-size:13px;border-radius:10px}
-.sheet-actions .drag-handle{cursor:grab;padding:6px 12px;background:rgba(168,94,120,.15);color:#a95f79;border-radius:8px;font-size:18px;line-height:1;user-select:none;touch-action:none}
+.sheet-actions{max-width:297mm;margin:-8px auto 22px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;padding:5px 10px;background:#fff;border-radius:14px;box-shadow:0 3px 12px #0002;border:1px solid #e2cdd5}
+.sheet-actions button{padding:7px 12px;font-size:12px;border-radius:10px}
+.sheet-actions .drag-handle{cursor:grab;padding:5px 10px;background:rgba(168,94,120,.15);color:#a95f79;border-radius:8px;font-size:18px;line-height:1;user-select:none;touch-action:none}
 .sheet-actions .drag-handle:hover{background:rgba(168,94,120,.3)}
 .sheet-actions.dragging .drag-handle{cursor:grabbing}
 .sheet-actions.dragging{box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:.95}
@@ -162,9 +154,132 @@ body.editing .card:hover .remove,body.editing .dua:hover .remove{display:block}
 .quickBox .item span{font-size:11pt;line-height:1.55;color:#4a4145;font-family:"Amiri",serif}
 .quickBox .closeRow{display:flex;justify-content:center;margin-top:16px;gap:10px}
 .quickBox .closeRow button{background:#444958;color:#fff;padding:10px 24px}
-.quickBox .closeRow button.gold{background:linear-gradient(145deg,#e6c48c,#c9a648);color:#2b241b}
 
-body.capturing .sheet-actions{display:none!important}
+/* ═══════════ شاشة الترحيب ═══════════ */
+.welcome-overlay{
+ position:fixed;inset:0;z-index:9999;
+ background:radial-gradient(circle at 50% 50%,#2b1f26 0%,#0e0a0d 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ opacity:1;transition:opacity 1.2s ease;
+ overflow:hidden;
+}
+.welcome-overlay.closing{opacity:0;pointer-events:none}
+.welcome-overlay::before{
+ content:"";position:absolute;inset:0;
+ background:
+  radial-gradient(circle at 20% 30%,rgba(230,196,140,.15) 0%,transparent 40%),
+  radial-gradient(circle at 80% 70%,rgba(201,95,121,.15) 0%,transparent 40%),
+  radial-gradient(circle at 50% 100%,rgba(230,196,140,.1) 0%,transparent 50%);
+ pointer-events:none;animation:welcomeGlow 4s ease-in-out infinite alternate;
+}
+@keyframes welcomeGlow{
+ 0%{opacity:.5;transform:scale(1)}
+ 100%{opacity:1;transform:scale(1.08)}
+}
+.welcome-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.welcome-stars span{
+ position:absolute;display:block;color:#e6c48c;font-size:10pt;
+ animation:twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle{
+ 0%,100%{opacity:0;transform:scale(.5) rotate(0deg)}
+ 50%{opacity:1;transform:scale(1.3) rotate(180deg)}
+}
+
+.welcome-ornament{
+ font-size:60pt;color:#e6c48c;line-height:1;
+ margin-bottom:20px;
+ animation:ornamentSpin 3s ease-out;
+ opacity:0;
+ text-shadow:0 0 40px rgba(230,196,140,.6);
+}
+@keyframes ornamentSpin{
+ 0%{opacity:0;transform:scale(0) rotate(-360deg)}
+ 60%{opacity:1;transform:scale(1.2) rotate(20deg)}
+ 100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+
+.welcome-msg{
+ font-family:"Amiri","Noto Naskh Arabic",serif;
+ font-size:20pt;color:#e6c48c;letter-spacing:1px;
+ margin-bottom:20px;opacity:0;
+ animation:welcomeMsgIn 1s ease-out .3s forwards;
+ text-shadow:0 0 20px rgba(230,196,140,.4);
+}
+@keyframes welcomeMsgIn{
+ 0%{opacity:0;transform:translateY(-20px)}
+ 100%{opacity:1;transform:translateY(0)}
+}
+
+.welcome-name{
+ font-family:"Amiri","Noto Naskh Arabic",serif;
+ font-size:70pt;font-weight:700;
+ background:linear-gradient(135deg,#e6c48c 0%,#f5e6b8 25%,#e6c48c 50%,#c9a648 75%,#e6c48c 100%);
+ background-size:300% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;
+ letter-spacing:2px;line-height:1.2;
+ margin:10px 0;
+ filter:drop-shadow(0 0 30px rgba(230,196,140,.5));
+ opacity:0;
+ animation:nameSlideIn 1.5s cubic-bezier(.19,1,.22,1) .6s forwards, goldShine 3s linear 2s infinite;
+ text-align:center;
+}
+@keyframes nameSlideIn{
+ 0%{opacity:0;transform:translateY(60px) scale(.7);filter:blur(20px)}
+ 60%{opacity:1;transform:translateY(-5px) scale(1.05);filter:blur(0)}
+ 100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0) drop-shadow(0 0 30px rgba(230,196,140,.5))}
+}
+@keyframes goldShine{
+ 0%{background-position:0% 50%}
+ 100%{background-position:300% 50%}
+}
+
+.welcome-line{
+ width:0;height:2px;
+ background:linear-gradient(90deg,transparent,#e6c48c,transparent);
+ margin:20px 0;
+ animation:lineExpand 1s ease-out 2s forwards;
+}
+@keyframes lineExpand{
+ 0%{width:0;opacity:0}
+ 100%{width:260px;opacity:1}
+}
+
+.welcome-sub{
+ font-family:"Amiri",serif;
+ font-size:16pt;color:#c9a648;
+ opacity:0;
+ animation:welcomeMsgIn 1s ease-out 2.3s forwards;
+ text-shadow:0 0 15px rgba(201,166,72,.4);
+}
+
+.welcome-countdown{
+ position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+ color:#8b6472;font-size:13pt;opacity:0;
+ animation:welcomeMsgIn .8s ease-out 3s forwards;
+ font-family:"Amiri",serif;
+}
+.welcome-countdown span{color:#e6c48c;font-weight:700}
+
+.welcome-skip{
+ position:absolute;bottom:30px;left:30px;
+ background:rgba(230,196,140,.15);color:#e6c48c;
+ border:1px solid rgba(230,196,140,.4);
+ padding:8px 16px;border-radius:20px;
+ font-family:"Amiri",serif;font-size:12pt;cursor:pointer;
+ opacity:0;animation:welcomeMsgIn .8s ease-out 1.5s forwards;
+ transition:.2s;
+}
+.welcome-skip:hover{background:rgba(230,196,140,.3);transform:scale(1.05)}
+
+@media (max-width:700px){
+ .welcome-name{font-size:42pt}
+ .welcome-msg{font-size:15pt}
+ .welcome-sub{font-size:13pt}
+ .welcome-ornament{font-size:44pt}
+}
+@media print{.welcome-overlay{display:none!important}}
 
 @page{size:A4 landscape;margin:0}
 @media print{
@@ -173,8 +288,6 @@ body.capturing .sheet-actions{display:none!important}
  .sheet{margin:0;box-shadow:none;width:297mm;height:210mm;overflow:hidden!important}
  .sheet.print-hide{display:none!important}
  .edit:focus{box-shadow:none}
- .fold:before{opacity:.35}
- .fold:after{opacity:.5}
  .cards{overflow:hidden!important}
  .panel{transition:none!important}
 }
@@ -190,21 +303,34 @@ body.capturing .sheet-actions{display:none!important}
 </head>
 <body class="editing">
 
+<!-- ═══════════ شاشة الترحيب ═══════════ -->
+<div class="welcome-overlay" id="welcomeOverlay">
+ <div class="welcome-stars" id="welcomeStars"></div>
+ <div class="welcome-ornament">۞</div>
+ <div class="welcome-msg">أهلاً وسهلاً بـ</div>
+ <div class="welcome-name">أبو عبدالله حمدي</div>
+ <div class="welcome-line"></div>
+ <div class="welcome-sub">نوّرت المكان والزمان 💛</div>
+ <div class="welcome-countdown">تبدأ الرحلة خلال <span id="welcomeCount">3</span> ثوانٍ...</div>
+ <button class="welcome-skip" onclick="closeWelcome(true)">تخطّي ←</button>
+</div>
+
 <header class="toolbar">
  <div class="row">
   <button class="primary" onclick="printAll()">🖨️ طباعة الكل / PDF</button>
+  <button class="fit" onclick="autoFitAll(true)">📐 ملاءمة تلقائية</button>
   <button class="gold" onclick="openQuick()">✨ نصوص جاهزة</button>
   <button onclick="copyFullCode()">📋 نسخ الكود</button>
   <button class="dark" onclick="saveNow()">💾 حفظ</button>
-  <button class="dark" onclick="document.getElementById('loadFile').click()">📂 فتح نسخة</button>
+  <button class="dark" onclick="document.getElementById('loadFile').click()">📂 فتح</button>
   <input id="loadFile" type="file" accept="application/json" hidden onchange="loadFile(event)">
-  <button class="dark" onclick="downloadBackup()">⬇️ نسخة احتياطية</button>
   <button class="danger" onclick="resetAll()">🔄 إعادة القالب</button>
+  <button style="background:#c87991;color:#fff" onclick="showWelcomeAgain()">✨ الترحيب</button>
  </div>
  <div class="row">
-  <label>🎨 لون التصميم
+  <label>🎨 اللون
    <select id="theme" onchange="setTheme(this.value)">
-    <option value="pink">وردي هادئ</option><option value="sage">أخضر مريمي</option><option value="blue">أزرق سماوي</option><option value="lavender">بنفسجي ناعم</option><option value="cream">بيج وذهبي</option><option value="custom">لون مخصص</option>
+    <option value="pink">وردي</option><option value="sage">أخضر</option><option value="blue">أزرق</option><option value="lavender">بنفسجي</option><option value="cream">بيج ذهبي</option><option value="custom">مخصص</option>
    </select>
   </label>
   <label>لون <input type="color" id="customColor" value="#a95f79" onchange="customTheme(this.value)"></label>
@@ -221,13 +347,12 @@ body.capturing .sheet-actions{display:none!important}
     <option value='Tahoma,sans-serif'>حديث</option>
    </select>
   </label>
-  <label>حجم النص <input id="fontSize" type="range" min="10" max="19" value="13" oninput="setSize(this.value)"><span id="sizeVal">13</span>pt</label>
-  <label>دليل الطي <input type="checkbox" id="foldToggle" checked onchange="toggleFold(this.checked)"></label>
+  <label>حجم أساسي <input id="fontSize" type="range" min="8" max="16" value="12" oninput="setSize(this.value)"><span id="sizeVal">12</span>pt</label>
  </div>
- <div class="tip">🔄 اضغط «تدوير» على شريط كل صفحة للدوران 0→90→180→270 · ↔️ اضغط «قلب» للانعكاس · ⠿ اسحب المقبض لتحريك شريط الأزرار</div>
+ <div class="tip">💡 خاصية «ملاءمة تلقائية» تضبط حجم كل جهة تلقائياً ليتسع النص كله داخل الإطار — تعمل عند الكتابة وعند الطباعة تلقائياً</div>
 </header>
 
-<!-- ═══ الصفحة 1: الغلاف ═══ -->
+<!-- صفحة 1 -->
 <main class="sheet cover" id="sheet0" data-rotate="0" data-flip="none">
  <section class="panel" id="panel-cover-right">
   <h1 class="edit" contenteditable="true">أدعية الدخول والخروج من المنزل</h1>
@@ -249,16 +374,16 @@ body.capturing .sheet-actions{display:none!important}
  </section>
 </main>
 <div class="sheet-actions screen-only" id="actions-sheet0">
- <span class="drag-handle" title="اسحب لتحريك الشريط">⠿</span>
+ <span class="drag-handle" title="اسحب">⠿</span>
+ <button class="fit" onclick="fitSheet('sheet0')">📐 ملاءمة</button>
  <button onclick="cycleRotate('sheet0')">🔄 تدوير</button>
- <button onclick="toggleFlip('sheet0','h')">↔️ قلب أفقي</button>
- <button onclick="toggleFlip('sheet0','v')">↕️ قلب رأسي</button>
- <button onclick="resetTransform('sheet0')">↺ إعادة تعيين</button>
- <button class="dark" onclick="printOne(0)">🖨️ طباعة الغلاف</button>
+ <button onclick="toggleFlip('sheet0','h')">↔️ قلب</button>
+ <button onclick="resetTransform('sheet0')">↺ إعادة</button>
+ <button class="dark" onclick="printOne(0)">🖨️ طباعة</button>
  <span class="transform-hint" id="hint-sheet0">0°</span>
 </div>
 
-<!-- ═══ الصفحة 2: صباح + مساء ═══ -->
+<!-- صفحة 2 -->
 <main class="sheet" id="sheet1" data-rotate="0" data-flip="none">
  <section class="panel" id="panel-morning">
   <h1 class="edit" contenteditable="true">أذكار الصباح</h1>
@@ -274,7 +399,7 @@ body.capturing .sheet-actions{display:none!important}
     <article class="card"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">بسم الله الذي لا يضر</h2><p class="edit" contenteditable="true">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ — ثلاث مرات</p></article>
    </div>
    <div class="footer edit" contenteditable="true">اللهم اجعل صباحنا ذكراً وشكراً</div>
-   <button class="addBtn" onclick="addCard('morningFullCards')">＋ إضافة ذكر للصباح</button>
+   <button class="addBtn" onclick="addCard('morningFullCards')">＋ إضافة ذكر</button>
   </div>
  </section>
  <div class="fold"></div>
@@ -283,30 +408,30 @@ body.capturing .sheet-actions{display:none!important}
   <div class="content">
    <div class="sub edit" contenteditable="true">تُقال بعد العصر إلى المغرب</div>
    <div class="cards" id="eveningFullCards">
-    <article class="card wide"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">آية الكرسي</h2><p class="edit" contenteditable="true">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ...</p></article>
+    <article class="card wide"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">آية الكرسي</h2><p class="edit" contenteditable="true">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.</p></article>
     <article class="card"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">المعوذات</h2><p class="edit" contenteditable="true">الإخلاص والفلق والناس — ثلاث مرات</p></article>
     <article class="card"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">الصلاة على النبي</h2><p class="edit" contenteditable="true">اللهم صلِّ وسلم على نبينا محمد — عشر مرات</p></article>
-    <article class="card wide"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">سيد الاستغفار</h2><p class="edit" contenteditable="true">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...</p></article>
+    <article class="card wide"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">سيد الاستغفار</h2><p class="edit" contenteditable="true">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.</p></article>
     <article class="card wide"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">أمسينا وأمسى الملك لله</h2><p class="edit" contenteditable="true">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.</p></article>
     <article class="card"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">حسبي الله</h2><p class="edit" contenteditable="true">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ — سبع مرات</p></article>
     <article class="card"><button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">رضيت بالله ربا</h2><p class="edit" contenteditable="true">رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا — ثلاث مرات</p></article>
    </div>
    <div class="footer edit" contenteditable="true">اللهم اجعل مساءنا ذكراً وشكراً</div>
-   <button class="addBtn" onclick="addCard('eveningFullCards')">＋ إضافة ذكر للمساء</button>
+   <button class="addBtn" onclick="addCard('eveningFullCards')">＋ إضافة ذكر</button>
   </div>
  </section>
 </main>
 <div class="sheet-actions screen-only" id="actions-sheet1">
- <span class="drag-handle" title="اسحب لتحريك الشريط">⠿</span>
+ <span class="drag-handle" title="اسحب">⠿</span>
+ <button class="fit" onclick="fitSheet('sheet1')">📐 ملاءمة</button>
  <button onclick="cycleRotate('sheet1')">🔄 تدوير</button>
- <button onclick="toggleFlip('sheet1','h')">↔️ قلب أفقي</button>
- <button onclick="toggleFlip('sheet1','v')">↕️ قلب رأسي</button>
- <button onclick="resetTransform('sheet1')">↺ إعادة تعيين</button>
+ <button onclick="toggleFlip('sheet1','h')">↔️ قلب</button>
+ <button onclick="resetTransform('sheet1')">↺ إعادة</button>
  <button class="dark" onclick="printOne(1)">🖨️ طباعة</button>
  <span class="transform-hint" id="hint-sheet1">0°</span>
 </div>
 
-<!-- ═══ الصفحة 3: اليومية + النوم ═══ -->
+<!-- صفحة 3 -->
 <main class="sheet" id="sheet2" data-rotate="0" data-flip="none">
  <section class="panel" id="panel-daily">
   <h1 class="edit" contenteditable="true">أذكار اليوم والليلة</h1>
@@ -345,22 +470,21 @@ body.capturing .sheet-actions{display:none!important}
  </section>
 </main>
 <div class="sheet-actions screen-only" id="actions-sheet2">
- <span class="drag-handle" title="اسحب لتحريك الشريط">⠿</span>
+ <span class="drag-handle" title="اسحب">⠿</span>
+ <button class="fit" onclick="fitSheet('sheet2')">📐 ملاءمة</button>
  <button onclick="cycleRotate('sheet2')">🔄 تدوير</button>
- <button onclick="toggleFlip('sheet2','h')">↔️ قلب أفقي</button>
- <button onclick="toggleFlip('sheet2','v')">↕️ قلب رأسي</button>
- <button onclick="resetTransform('sheet2')">↺ إعادة تعيين</button>
+ <button onclick="toggleFlip('sheet2','h')">↔️ قلب</button>
+ <button onclick="resetTransform('sheet2')">↺ إعادة</button>
  <button class="dark" onclick="printOne(2)">🖨️ طباعة</button>
  <span class="transform-hint" id="hint-sheet2">0°</span>
 </div>
 
-<p class="note">💡 «تدوير» يلفّ محتوى الجهتين بزاوية 0/90/180/270 · «قلب» يعكس أفقياً أو رأسياً · «⠿» اسحب شريط الأزرار إلى مكان مناسب · عند الطباعة اختر A4 أفقي والحجم الفعلي 100%.</p>
+<p class="note">💡 «ملاءمة تلقائية» تصغّر حجم النص تلقائياً ليتسع داخل الإطار — تعمل أثناء الكتابة وقبل الطباعة.</p>
 
-<!-- لوحة النصوص الجاهزة -->
 <div class="quickPanel" id="quickPanel" onclick="if(event.target===this)closeQuick()">
  <div class="quickBox">
   <h3>✨ إدراج نص جاهز</h3>
-  <p class="subhint">اضغط على أي جهة داخل الورقة لتحديدها كهدف، ثم اختر التصنيف وأضف</p>
+  <p class="subhint">اضغط على أي جهة داخل الورقة لتحديدها، ثم اختر التصنيف</p>
   <div class="tabs">
    <button data-cat="morning" class="active" onclick="switchCat(this,'morning')">🌅 الصباح</button>
    <button data-cat="evening" onclick="switchCat(this,'evening')">🌆 المساء</button>
@@ -376,8 +500,88 @@ body.capturing .sheet-actions{display:none!important}
 </div>
 
 <script>
-const STORAGE_KEY='adhkarBookletV5';
+/* ═══════════ شاشة الترحيب ═══════════ */
+const WELCOME_KEY='welcomeSeen_AbuAbdullahHamdi_v1';
+
+function initWelcome(){
+ const overlay=document.getElementById('welcomeOverlay');
+ const seen=localStorage.getItem(WELCOME_KEY);
+ if(seen){
+  overlay.style.display='none';
+  return;
+ }
+ // توليد نجوم
+ const stars=document.getElementById('welcomeStars');
+ const symbols=['✦','✧','★','✩','۞','❋','✺'];
+ for(let i=0;i<40;i++){
+  const s=document.createElement('span');
+  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.fontSize=(Math.random()*14+6)+'pt';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  s.style.animationDuration=(Math.random()*2+2)+'s';
+  stars.appendChild(s);
+ }
+ // عد تنازلي
+ let count=3;
+ const countEl=document.getElementById('welcomeCount');
+ const tick=setInterval(()=>{
+  count--;
+  if(countEl)countEl.textContent=count;
+  if(count<=0){
+   clearInterval(tick);
+   closeWelcome(false);
+  }
+ },1000);
+ // تخطي عند النقر
+ overlay.addEventListener('click',e=>{
+  if(e.target.classList.contains('welcome-skip'))return;
+ });
+}
+function closeWelcome(manual){
+ const overlay=document.getElementById('welcomeOverlay');
+ if(!overlay)return;
+ overlay.classList.add('closing');
+ localStorage.setItem(WELCOME_KEY,'1');
+ setTimeout(()=>{overlay.style.display='none'},1200);
+}
+function showWelcomeAgain(){
+ localStorage.removeItem(WELCOME_KEY);
+ const overlay=document.getElementById('welcomeOverlay');
+ if(overlay){
+  overlay.style.display='flex';
+  overlay.classList.remove('closing');
+  // إعادة تشغيل الأنيميشن
+  overlay.querySelectorAll('.welcome-ornament,.welcome-msg,.welcome-name,.welcome-line,.welcome-sub,.welcome-countdown,.welcome-skip').forEach(el=>{
+   const clone=el.cloneNode(true);
+   el.parentNode.replaceChild(clone,el);
+  });
+  // إعادة توليد النجوم
+  const stars=document.getElementById('welcomeStars');
+  stars.innerHTML='';
+  const symbols=['✦','✧','★','✩','۞','❋','✺'];
+  for(let i=0;i<40;i++){
+   const s=document.createElement('span');
+   s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+   s.style.left=Math.random()*100+'%';
+   s.style.top=Math.random()*100+'%';
+   s.style.fontSize=(Math.random()*14+6)+'pt';
+   s.style.animationDelay=(Math.random()*3)+'s';
+   s.style.animationDuration=(Math.random()*2+2)+'s';
+   stars.appendChild(s);
+  }
+  let c=3;
+  const countEl=document.getElementById('welcomeCount');
+  if(countEl)countEl.textContent=c;
+  const t=setInterval(()=>{c--;if(countEl)countEl.textContent=c;if(c<=0){clearInterval(t);closeWelcome(false)}},1000);
+ }
+}
+
+/* ═══════════ المنطق الرئيسي ═══════════ */
+const STORAGE_KEY='adhkarBookletV6';
 let lastActivePanel='panel-morning';
+let fitTimer=null;
 
 const QUICK={
  morning:[
@@ -433,6 +637,45 @@ const themes={
  cream:['#fffdf6','#3d3428','#967447','#d6bd8d','#f5edda']
 };
 
+function fitContent(content){
+  if(!content)return;
+  const baseSize=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--body-size'))||12;
+  const minSize=6.5;
+  const tol=3;
+  content.style.removeProperty('--fit-size');
+  content.style.setProperty('--fit-size',baseSize+'pt');
+  void content.offsetHeight;
+  if(content.scrollHeight<=content.clientHeight+tol)return;
+  let size=baseSize;
+  let tries=0;
+  while(size>minSize&&tries<40){
+    size-=0.3;
+    content.style.setProperty('--fit-size',size.toFixed(1)+'pt');
+    void content.offsetHeight;
+    if(content.scrollHeight<=content.clientHeight+tol)break;
+    tries++;
+  }
+}
+function autoFitAll(notify){
+  document.querySelectorAll('.content').forEach(fitContent);
+  if(notify)console.log('✅ تمت الملاءمة التلقائية');
+}
+function scheduleFit(){
+  clearTimeout(fitTimer);
+  fitTimer=setTimeout(()=>autoFitAll(false),250);
+}
+function fitSheet(sheetId){
+  const sheet=document.getElementById(sheetId);
+  if(!sheet)return;
+  sheet.querySelectorAll('.content').forEach(fitContent);
+}
+function setFrame(name){
+ document.body.className=document.body.className.split(' ').filter(c=>!c.startsWith('frame-')).join(' ').trim();
+ if(name!=='none')document.body.classList.add('frame-'+name);
+ document.getElementById('frameSel').value=name;
+ saveQuiet();
+ setTimeout(()=>autoFitAll(false),100);
+}
 function setTheme(name){
  if(name==='custom')return;
  const t=themes[name]||themes.pink;
@@ -450,22 +693,14 @@ function setFont(v){
  document.documentElement.style.setProperty('--font',v);
  document.querySelectorAll('.sheet').forEach(x=>x.style.fontFamily=v);
  saveQuiet();
+ setTimeout(()=>autoFitAll(false),100);
 }
 function setSize(v){
  document.documentElement.style.setProperty('--body-size',v+'pt');
- document.getElementById('sizeVal').textContent=v;saveQuiet();
+ document.getElementById('sizeVal').textContent=v;
+ saveQuiet();
+ setTimeout(()=>autoFitAll(false),100);
 }
-function toggleFold(on){
- document.querySelectorAll('.fold').forEach(x=>x.style.opacity=on?'1':'0');
-}
-
-function setFrame(name){
- document.body.className=document.body.className.split(' ').filter(c=>!c.startsWith('frame-')).join(' ').trim();
- if(name!=='none')document.body.classList.add('frame-'+name);
- document.getElementById('frameSel').value=name;saveQuiet();
-}
-
-/* ═══ التدوير والقلب ═══ */
 function applyTransform(sheet){
  const rot=parseInt(sheet.dataset.rotate||0);
  const flip=sheet.dataset.flip||'none';
@@ -508,8 +743,6 @@ function resetTransform(id){
  s.dataset.rotate='0';s.dataset.flip='none';
  applyTransform(s);saveQuiet();
 }
-
-/* ═══ سحب شرائط الأزرار ═══ */
 function makeDraggableBar(bar){
  const handle=bar.querySelector('.drag-handle');
  if(!handle)return;
@@ -518,10 +751,8 @@ function makeDraggableBar(bar){
   const saved=JSON.parse(localStorage.getItem(key)||'null');
   if(saved&&saved.left&&saved.top){
    bar.style.position='fixed';
-   bar.style.left=saved.left;
-   bar.style.top=saved.top;
-   bar.style.margin='0';
-   bar.style.zIndex='90';
+   bar.style.left=saved.left;bar.style.top=saved.top;
+   bar.style.margin='0';bar.style.zIndex='90';
   }
  }catch(e){}
  let dragging=false,startX,startY,origL,origT;
@@ -532,10 +763,8 @@ function makeDraggableBar(bar){
   origL=rect.left;origT=rect.top;
   if(bar.style.position!=='fixed'){
    bar.style.position='fixed';
-   bar.style.left=origL+'px';
-   bar.style.top=origT+'px';
-   bar.style.margin='0';
-   bar.style.zIndex='90';
+   bar.style.left=origL+'px';bar.style.top=origT+'px';
+   bar.style.margin='0';bar.style.zIndex='90';
   }
   bar.classList.add('dragging');
   handle.setPointerCapture(e.pointerId);
@@ -546,43 +775,40 @@ function makeDraggableBar(bar){
   bar.style.left=(origL+e.clientX-startX)+'px';
   bar.style.top=(origT+e.clientY-startY)+'px';
  });
- handle.addEventListener('pointerup',e=>{
+ handle.addEventListener('pointerup',()=>{
   if(!dragging)return;
-  dragging=false;
-  bar.classList.remove('dragging');
-  try{
-   localStorage.setItem(key,JSON.stringify({
-    left:bar.style.left,top:bar.style.top
-   }));
-  }catch(e){}
+  dragging=false;bar.classList.remove('dragging');
+  try{localStorage.setItem(key,JSON.stringify({left:bar.style.left,top:bar.style.top}))}catch(e){}
  });
 }
-
-/* ═══ البطاقات ═══ */
 function removeCard(btn){
  if(confirm('حذف هذا الذكر؟')){
-  btn.closest('.card, .dua').remove();saveQuiet();
+  const content=btn.closest('.content');
+  btn.closest('.card, .dua').remove();
+  saveQuiet();
+  setTimeout(()=>fitContent(content),50);
  }
 }
 function addCard(id){
  const card=document.createElement('article');
  card.className='card';
  card.innerHTML='<button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">عنوان الذكر</h2><p class="edit" contenteditable="true">اكتب نص الذكر هنا...</p>';
- document.getElementById(id).appendChild(card);
+ const cards=document.getElementById(id);
+ cards.appendChild(card);
  bindEditing();saveQuiet();
+ setTimeout(()=>fitContent(cards.closest('.content')),50);
  card.querySelector('h2').focus();
 }
-
-/* ═══ الطباعة ═══ */
-function printAll(){window.print()}
+function printAll(){autoFitAll(false);setTimeout(()=>window.print(),150)}
 function printOne(index){
+ autoFitAll(false);
  const sheets=document.querySelectorAll('.sheet');
  sheets.forEach((s,i)=>s.classList.toggle('print-hide',i!==index));
- window.print();
- setTimeout(()=>sheets.forEach(s=>s.classList.remove('print-hide')),1000);
+ setTimeout(()=>{
+  window.print();
+  setTimeout(()=>sheets.forEach(s=>s.classList.remove('print-hide')),1000);
+ },150);
 }
-
-/* ═══ النصوص الجاهزة ═══ */
 let currentCat='morning';
 function openQuick(){renderQuick(currentCat);document.getElementById('quickPanel').classList.add('open')}
 function closeQuick(){document.getElementById('quickPanel').classList.remove('open')}
@@ -614,21 +840,19 @@ function insertQuick(cat,idx){
   c.className='card';
   c.innerHTML=`<button class="remove" onclick="removeCard(this)">حذف</button><h2 class="edit" contenteditable="true">${item.t}</h2><p class="edit" contenteditable="true">${item.x}</p>`;
   cards.appendChild(c);bindEditing();saveQuiet();closeQuick();
-  setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  setTimeout(()=>{fitContent(content);c.scrollIntoView({behavior:'smooth',block:'center'})},100);
  } else if(content){
   const d=document.createElement('div');
   d.className='dua';d.style.position='relative';
   d.innerHTML=`<button class="remove" onclick="this.parentElement.remove();saveQuiet()">حذف</button><h2 class="edit" contenteditable="true">${item.t}</h2><p class="edit" contenteditable="true">${item.x}</p>`;
   content.insertBefore(d,footer||null);bindEditing();saveQuiet();closeQuick();
- } else alert('لم أجد مكاناً مناسباً');
+  setTimeout(()=>fitContent(content),100);
+ }
 }
-
 document.addEventListener('click',e=>{
  const panel=e.target.closest('.panel');
  if(panel&&panel.id)lastActivePanel=panel.id;
 });
-
-/* ═══ الحفظ والتحميل ═══ */
 function getData(){
  const cs=getComputedStyle(document.documentElement);
  return {
@@ -654,7 +878,7 @@ function applyData(d){
    if(d.vars[k])document.documentElement.style.setProperty('--'+(k==='size'?'body-size':k),d.vars[k]);
   }
   document.querySelectorAll('.sheet').forEach(s=>s.style.fontFamily=d.vars.font||'inherit');
-  const sz=parseInt(d.vars.size)||13;
+  const sz=parseInt(d.vars.size)||12;
   document.getElementById('fontSize').value=sz;
   document.getElementById('sizeVal').textContent=sz;
  }
@@ -682,6 +906,7 @@ function applyData(d){
   setFrame(f);
  }
  bindEditing();saveQuiet();
+ setTimeout(()=>autoFitAll(false),200);
 }
 function downloadBackup(){
  const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
@@ -693,20 +918,19 @@ function loadFile(e){
  const f=e.target.files[0];if(!f)return;
  const reader=new FileReader();
  reader.onload=()=>{
-  try{applyData(JSON.parse(reader.result));alert('✅ تم فتح النسخة')}
+  try{applyData(JSON.parse(reader.result));alert('✅ تم الفتح')}
   catch(err){alert('❌ تعذر الفتح: '+err.message)}
  };
  reader.readAsText(f);e.target.value='';
 }
 function resetAll(){
- if(!confirm('استرجاع القالب الأصلي؟ سيتم فقدان كل التعديلات'))return;
+ if(!confirm('استرجاع القالب الأصلي؟'))return;
  localStorage.removeItem(STORAGE_KEY);
- ['sheet0','sheet1','sheet2'].forEach(id=>{
-  try{localStorage.removeItem('barPos-actions-'+id)}catch(e){}
+ ['actions-sheet0','actions-sheet1','actions-sheet2'].forEach(id=>{
+  try{localStorage.removeItem('barPos-'+id)}catch(e){}
  });
  location.reload();
 }
-
 function copyFullCode(){
  const html='<!doctype html>\n'+document.documentElement.outerHTML;
  const done=btn=>{if(btn){const o=btn.textContent;btn.textContent='✅ تم النسخ!';setTimeout(()=>btn.textContent=o,1500)}};
@@ -720,25 +944,29 @@ function fallback(t,btn){
  document.execCommand('copy');ta.remove();
  if(btn){const o=btn.textContent;btn.textContent='✅ تم النسخ!';setTimeout(()=>btn.textContent=o,1500)}
 }
-
 function bindEditing(){
  document.querySelectorAll('.edit').forEach(el=>{
-  if(!el.dataset.bound){el.addEventListener('input',saveQuiet);el.dataset.bound='1'}
+  if(!el.dataset.bound){
+   el.addEventListener('input',()=>{saveQuiet();scheduleFit()});
+   el.dataset.bound='1';
+  }
  });
 }
 
-/* ═══ التهيئة ═══ */
+/* التهيئة */
+initWelcome();
 window.addEventListener('beforeunload',saveQuiet);
 bindEditing();
 setFrame('solid');
 document.querySelectorAll('.sheet-actions').forEach(makeDraggableBar);
 document.querySelectorAll('.sheet').forEach(applyTransform);
-
 try{
  const saved=localStorage.getItem(STORAGE_KEY);
  if(saved)applyData(JSON.parse(saved));
-}catch(e){console.warn('لم يتم تحميل النسخة:',e)}
-
+}catch(e){console.warn(e)}
+window.addEventListener('load',()=>setTimeout(()=>autoFitAll(false),400));
+window.addEventListener('beforeprint',()=>autoFitAll(false));
+window.addEventListener('resize',()=>{clearTimeout(window._rzT);window._rzT=setTimeout(()=>autoFitAll(false),400)});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeQuick();
  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveNow()}
